@@ -36,8 +36,13 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     title: 'Networks & Rural Wireless',
     scopeCategory: 'Networks & Rural Wireless',
     summary:
-      'Prosumer Wi-Fi, house-to-shop and ranch P2P / PtMP wireless bridges, and rock-solid small-business network architecture engineered for rural Nebraska.',
-    highlights: ['P2P / PtMP Bridges', 'Ranch & Shop Links', 'Business Wi-Fi & Routing'],
+      'Prosumer Wi-Fi, house-to-shop and ranch P2P / PtMP wireless bridges, small-business network architecture, practical security hardening, and hands-on staff security awareness training.',
+    highlights: [
+      'P2P / PtMP Bridges',
+      'Ranch & Shop Links',
+      'Security Hardening',
+      'Staff Security Training',
+    ],
     icon: 'radio',
   },
   {

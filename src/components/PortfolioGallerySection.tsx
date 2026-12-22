@@ -436,16 +436,31 @@ export function PortfolioGallerySection() {
                     <p className="mt-2 text-sm leading-relaxed text-slate-300">{plate.subtitle}</p>
                   </div>
 
-                  <ul className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-800/80 pt-3.5">
-                    {plate.deliverables.map((item) => (
-                      <li
-                        key={item}
-                        className="rounded border border-slate-800 bg-[#0b0f17]/80 px-2.5 py-0.5 font-mono text-[10.5px] text-slate-300"
+                  <div className="mt-5 border-t border-slate-800/80 pt-3.5">
+                    <ul className="flex flex-wrap gap-1.5">
+                      {plate.deliverables.map((item) => (
+                        <li
+                          key={item}
+                          className="rounded border border-slate-800 bg-[#0b0f17]/80 px-2.5 py-0.5 font-mono text-[10.5px] text-slate-300"
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+
+                    {plate.actionLabel && plate.actionUrl ? (
+                      <a
+                        href={plate.actionUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3.5 inline-flex items-center gap-1.5 rounded-md border border-slate-700/80 bg-[#0b0f17]/80 px-3 py-1.5 text-xs font-medium text-sky-300 transition-colors hover:border-amber-500/60 hover:text-amber-300"
                       >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+                        <Play className="h-3 w-3 fill-current" aria-hidden="true" />
+                        <span>{plate.actionLabel}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
               </article>
             ))}

@@ -92,6 +92,8 @@ export interface ShowcasePlate {
   subtitle: string;
   deliverables: string[];
   schematic: 'photography' | 'broadcast' | 'network';
+  actionLabel?: string;
+  actionUrl?: string;
 }
 
 /**
@@ -124,8 +126,10 @@ export const SHOWCASE_PLATES: ShowcasePlate[] = [
     category: 'Networks & AV',
     title: 'Rural Wireless Bridges, Racks & Venue AV',
     subtitle:
-      'Weather-sealed P2P/PtMP links between houses, shops, and outbuildings alongside structured racks, multi-zone audio, and clean commercial TV installations.',
+      'Weather-sealed P2P/PtMP links between houses, shops, and outbuildings alongside structured racks, practical security hardening, multi-zone audio, and clean commercial TV installations.',
     deliverables: ['P2P / PtMP Links', 'Structured Cabling', 'Venue Displays & Audio'],
     schematic: 'network',
+    actionLabel: 'Watch: Network Security Training',
+    actionUrl: 'https://www.youtube.com/watch?v=9FNLmJuD4n8',
   },
 ];
