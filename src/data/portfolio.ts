@@ -79,7 +79,7 @@ export const FEATURED_VIDEO_SHOWCASE: FeaturedVideoShowcase = {
   description:
     'Real Southwest Nebraska weddings, travel films, and event coverage produced under our local creative label, The October Sun—available to watch right now on YouTube.',
   primaryActionLabel: 'Watch Highlight Reel',
-  primaryActionUrl: 'https://www.youtube.com/watch?v=mhe2SJ3lXL0',
+  primaryActionUrl: 'https://www.youtube.com/watch?v=mhe2SJ3IXL0',
   secondaryActionLabel: 'Visit @theoctobersun',
   secondaryActionUrl: 'https://www.youtube.com/@theoctobersun',
 };
