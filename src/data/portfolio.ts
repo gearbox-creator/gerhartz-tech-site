@@ -61,6 +61,29 @@ export interface PortfolioItem {
  */
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [];
 
+export interface FeaturedVideoShowcase {
+  badge: string;
+  category: PortfolioCategory;
+  title: string;
+  description: string;
+  primaryActionLabel: string;
+  primaryActionUrl: string;
+  secondaryActionLabel: string;
+  secondaryActionUrl: string;
+}
+
+export const FEATURED_VIDEO_SHOWCASE: FeaturedVideoShowcase = {
+  badge: 'The October Sun · YouTube Channel',
+  category: 'Videography & Live',
+  title: 'Wedding, Event & Storytelling Videography',
+  description:
+    'Real Southwest Nebraska weddings, travel films, and event coverage produced under our local creative label, The October Sun—available to watch right now on YouTube.',
+  primaryActionLabel: 'Watch Highlight Reel',
+  primaryActionUrl: 'https://www.youtube.com/watch?v=mhe2SJ3lXL0',
+  secondaryActionLabel: 'Visit @theoctobersun',
+  secondaryActionUrl: 'https://www.youtube.com/@theoctobersun',
+};
+
 export interface ShowcasePlate {
   id: string;
   code: string;

@@ -1,8 +1,19 @@
-import { ArrowUpRight, Cpu, Layers } from 'lucide-react';
-import { FEATURED_BUILDS, type ScopeCategory } from '../data/site';
+import { ArrowUpRight, BookOpen, Cpu, Layers } from 'lucide-react';
+import { FEATURED_BUILDS, type FeaturedBuild, type ScopeCategory } from '../data/site';
 
 interface FeaturedBuildsSectionProps {
   onSelectService: (category: ScopeCategory) => void;
+}
+
+function BuildIcon({ icon }: { icon: FeaturedBuild['icon'] }) {
+  switch (icon) {
+    case 'cpu':
+      return <Cpu className="h-5 w-5 text-amber-400" aria-hidden="true" />;
+    case 'layers':
+      return <Layers className="h-5 w-5 text-sky-400" aria-hidden="true" />;
+    case 'book':
+      return <BookOpen className="h-5 w-5 text-sky-400" aria-hidden="true" />;
+  }
 }
 
 export function FeaturedBuildsSection({ onSelectService }: FeaturedBuildsSectionProps) {
@@ -25,13 +36,13 @@ export function FeaturedBuildsSection({ onSelectService }: FeaturedBuildsSection
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {FEATURED_BUILDS.map((build, idx) => {
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {FEATURED_BUILDS.map((build) => {
             const isAmber = build.badgeTone === 'amber';
             return (
               <article
                 key={build.name}
-                className="gunmetal-card gunmetal-card-interactive relative flex flex-col justify-between overflow-hidden rounded-xl p-6 sm:p-7"
+                className="gunmetal-card gunmetal-card-interactive relative flex h-full flex-col justify-between overflow-hidden rounded-xl p-6"
               >
                 {/* Top hairline accent */}
                 <div
@@ -44,25 +55,21 @@ export function FeaturedBuildsSection({ onSelectService }: FeaturedBuildsSection
                 />
 
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700/80 bg-[#0b0f17]">
-                        {idx === 0 ? (
-                          <Cpu className="h-5 w-5 text-amber-400" aria-hidden="true" />
-                        ) : (
-                          <Layers className="h-5 w-5 text-sky-400" aria-hidden="true" />
-                        )}
-                      </div>
-                      <div>
-                        <h3 className="text-xl font-bold tracking-tight text-slate-50">
-                          {build.name}
-                        </h3>
-                        <span className="font-mono text-xs text-slate-400">
-                          {build.domainLabel}
-                        </span>
-                      </div>
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-700/80 bg-[#0b0f17]">
+                      <BuildIcon icon={build.icon} />
                     </div>
+                    <div className="min-w-0">
+                      <h3 className="text-lg font-bold tracking-tight text-slate-50">
+                        {build.name}
+                      </h3>
+                      <span className="block truncate font-mono text-xs text-slate-400">
+                        {build.domainLabel}
+                      </span>
+                    </div>
+                  </div>
 
+                  <div className="mt-4">
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-medium ${
                         isAmber
@@ -71,19 +78,19 @@ export function FeaturedBuildsSection({ onSelectService }: FeaturedBuildsSection
                       }`}
                     >
                       <span
-                        className={`h-1.5 w-1.5 rounded-full ${
+                        className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                           isAmber ? 'bg-amber-400' : 'bg-sky-400'
                         }`}
                       />
-                      {build.badge}
+                      <span>{build.badge}</span>
                     </span>
                   </div>
 
-                  <p className="mt-5 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+                  <p className="mt-4 text-sm leading-relaxed text-slate-300">
                     {build.description}
                   </p>
 
-                  <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${build.name} architecture`}>
+                  <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={`${build.name} architecture`}>
                     {build.specs.map((spec) => (
                       <li
                         key={spec}
@@ -95,7 +102,7 @@ export function FeaturedBuildsSection({ onSelectService }: FeaturedBuildsSection
                   </ul>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-slate-800/80 pt-5">
+                <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-slate-800/80 pt-5">
                   <a
                     href={build.url}
                     target="_blank"

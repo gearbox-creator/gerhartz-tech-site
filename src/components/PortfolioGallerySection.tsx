@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Expand, Play, X } from 'lucide-react';
+import { ArrowUpRight, Expand, Film, Play, X } from 'lucide-react';
 import {
+  FEATURED_VIDEO_SHOWCASE,
   PORTFOLIO_FILTERS,
   PORTFOLIO_ITEMS,
   SHOWCASE_PLATES,
@@ -222,6 +223,9 @@ export function PortfolioGallerySection() {
       ? SHOWCASE_PLATES
       : SHOWCASE_PLATES.filter((plate) => plate.category === activeFilter);
 
+  const showFeaturedVideo =
+    activeFilter === 'All' || activeFilter === FEATURED_VIDEO_SHOWCASE.category;
+
   return (
     <section id="field-work" className="border-b border-slate-800/80 py-18 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -268,10 +272,132 @@ export function PortfolioGallerySection() {
           </div>
         </div>
 
+        {/* Featured Video Showcase Card (visible under "All" and "Videography & Live") */}
+        {showFeaturedVideo ? (
+          <article className="gunmetal-card gunmetal-card-interactive relative mt-10 overflow-hidden rounded-xl">
+            <div
+              className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-amber-500/85 via-amber-400/45 to-sky-400/40"
+              aria-hidden="true"
+            />
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              {/* Static stylized cinema reel link panel (zero external scripts or iframes) */}
+              <a
+                href={FEATURED_VIDEO_SHOWCASE.primaryActionUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${FEATURED_VIDEO_SHOWCASE.primaryActionLabel} on YouTube`}
+                className="group relative flex min-h-[210px] items-center justify-center overflow-hidden border-b border-slate-800/80 bg-[#0b0f17] p-6 lg:col-span-5 lg:min-h-[240px] lg:border-r lg:border-b-0"
+              >
+                <svg
+                  viewBox="0 0 420 220"
+                  fill="none"
+                  className="pointer-events-none absolute inset-0 h-full w-full"
+                  aria-hidden="true"
+                >
+                  <rect width="420" height="220" fill="#0b0f17" />
+                  {/* Subtle cinema aspect frame & safe-area guides */}
+                  <rect
+                    x="22"
+                    y="22"
+                    width="376"
+                    height="176"
+                    rx="4"
+                    stroke="#334155"
+                    strokeOpacity="0.6"
+                    strokeDasharray="4 5"
+                  />
+                  <path
+                    d="M22 44 V22 H44 M376 22 H398 V44 M22 176 V198 H44 M376 198 H398 V176"
+                    stroke="#f59e0b"
+                    strokeOpacity="0.75"
+                    strokeWidth="1.6"
+                  />
+                  {/* Subtle widescreen letterbox datum lines */}
+                  <line x1="22" y1="54" x2="398" y2="54" stroke="#1e293b" strokeWidth="1" />
+                  <line x1="22" y1="166" x2="398" y2="166" stroke="#1e293b" strokeWidth="1" />
+                  {/* Ambient radial glow */}
+                  <circle cx="210" cy="110" r="68" fill="#f59e0b" fillOpacity="0.06" />
+                  <circle cx="210" cy="110" r="46" stroke="#38bdf8" strokeOpacity="0.22" strokeWidth="1" />
+                  <text
+                    x="36"
+                    y="42"
+                    fill="#94a3b8"
+                    fontFamily="monospace"
+                    fontSize="9.5"
+                    letterSpacing="1.4"
+                  >
+                    REC · 4K CINEMA · SW NEBRASKA
+                  </text>
+                  <text
+                    x="36"
+                    y="186"
+                    fill="#38bdf8"
+                    fontFamily="monospace"
+                    fontSize="9.5"
+                    letterSpacing="1.2"
+                  >
+                    YOUTUBE · @THEOCTOBERSUN
+                  </text>
+                </svg>
+
+                <span className="relative z-10 inline-flex h-15 w-15 items-center justify-center rounded-full border border-amber-400/70 bg-[#121826]/95 text-amber-400 shadow-[0_0_28px_rgba(245,158,11,0.22)] transition-transform duration-200 group-hover:scale-105 group-hover:border-amber-300 group-hover:text-amber-300">
+                  <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
+                </span>
+              </a>
+
+              {/* Featured Video Details & Actions */}
+              <div className="flex flex-col justify-between p-6 sm:p-7 lg:col-span-7">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1 font-mono text-[11px] font-medium text-amber-300">
+                      <Film className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+                      <span>{FEATURED_VIDEO_SHOWCASE.badge}</span>
+                    </span>
+                    <span className="font-mono text-[11px] tracking-[0.12em] text-slate-400 uppercase">
+                      {FEATURED_VIDEO_SHOWCASE.category}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 text-xl font-bold tracking-tight text-slate-50 sm:text-2xl">
+                    {FEATURED_VIDEO_SHOWCASE.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+                    {FEATURED_VIDEO_SHOWCASE.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-800/80 pt-5">
+                  <a
+                    href={FEATURED_VIDEO_SHOWCASE.primaryActionUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md bg-amber-600 px-4 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-amber-500"
+                  >
+                    <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                    <span>{FEATURED_VIDEO_SHOWCASE.primaryActionLabel}</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+
+                  <a
+                    href={FEATURED_VIDEO_SHOWCASE.secondaryActionUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md border border-slate-700/90 bg-[#0b0f17]/80 px-4 py-2.5 text-sm font-semibold text-slate-100 transition-colors hover:border-sky-400/60 hover:text-sky-300"
+                  >
+                    <span>{FEATURED_VIDEO_SHOWCASE.secondaryActionLabel}</span>
+                    <ArrowUpRight className="h-4 w-4 text-sky-400" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        ) : null}
+
         {/* Real Portfolio Grid OR Dignified Architectural Showcase Plates */}
         {hasRealMedia ? (
           filteredItems.length > 0 ? (
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className={`${showFeaturedVideo ? 'mt-6' : 'mt-10'} grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3`}>
               {filteredItems.map((item) => (
                 <RealPortfolioCard
                   key={item.id}
@@ -281,14 +407,14 @@ export function PortfolioGallerySection() {
               ))}
             </div>
           ) : (
-            <div className="gunmetal-card mt-10 rounded-xl p-8 text-center">
+            <div className={`gunmetal-card ${showFeaturedVideo ? 'mt-6' : 'mt-10'} rounded-xl p-8 text-center`}>
               <p className="text-sm text-slate-300">
                 No published entries in <span className="font-semibold text-amber-300">{activeFilter}</span> yet.
               </p>
             </div>
           )
         ) : (
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className={`${showFeaturedVideo ? 'mt-6' : 'mt-10'} grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3`}>
             {filteredPlates.map((plate) => (
               <article
                 key={plate.id}

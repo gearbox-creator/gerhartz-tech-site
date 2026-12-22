@@ -93,6 +93,7 @@ export interface FeaturedBuild {
   domainLabel: string;
   badge: string;
   badgeTone: 'amber' | 'steel';
+  icon: 'cpu' | 'layers' | 'book';
   description: string;
   specs: string[];
   secondaryActionLabel?: string;
@@ -106,6 +107,7 @@ export const FEATURED_BUILDS: FeaturedBuild[] = [
     domainLabel: 'lan-scoreboard.com',
     badge: 'Local Southwest Nebraska Venue Pilot Open',
     badgeTone: 'amber',
+    icon: 'cpu',
     description:
       'Offline plug-and-play tournament and bar scoreboard appliance engineered for gyms, pool leagues, darts, and community venues—instant local control with zero cloud dependency or monthly fees.',
     specs: ['Offline LAN Appliance', 'HDMI Display + Mobile Control', 'Zero Monthly Fees'],
@@ -118,9 +120,21 @@ export const FEATURED_BUILDS: FeaturedBuild[] = [
     domainLabel: 'hopewellcreations.com',
     badge: 'Live Offline-First Apps',
     badgeTone: 'steel',
+    icon: 'layers',
     description:
       'Ad-free, offline-first web and game-night applications designed for fast loading, clean interfaces, and dependable local play without trackers or subscriptions.',
     specs: ['Ad-Free & Zero Trackers', 'Offline-First Architecture', 'Instant Static Load'],
+  },
+  {
+    name: 'Satori Kairos Library',
+    url: 'https://satorikairos.com',
+    domainLabel: 'satorikairos.com',
+    badge: 'Live Publishing Platform',
+    badgeTone: 'steel',
+    icon: 'book',
+    description:
+      "Custom offline-first interactive book reader, cloud-streamed audiobook platform, and real-time Web Audio visual studio—demonstrating what's possible for authors, educators, and creators who want to own their publishing stack without monthly platform fees.",
+    specs: ['Offline PWA Reader', 'Cloud Audio Streaming', 'Custom Web Audio'],
   },
 ];
 
