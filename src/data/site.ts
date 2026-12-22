@@ -5,6 +5,7 @@ export type ScopeCategory =
   | 'Home Theater, Audio & Venue Displays'
   | 'Computers & Systems'
   | 'Custom Apps & Websites'
+  | 'Live Training & Public Speaking'
   | 'Scoreboard LAN Venue Pilot';
 
 export const CONTACT_EMAIL = 'shane@gerhartztechnologies.com';
@@ -18,6 +19,7 @@ export const SCOPE_CATEGORIES: ScopeCategory[] = [
   'Home Theater, Audio & Venue Displays',
   'Computers & Systems',
   'Custom Apps & Websites',
+  'Live Training & Public Speaking',
   'Scoreboard LAN Venue Pilot',
 ];
 
@@ -27,7 +29,10 @@ export interface ServicePillar {
   scopeCategory: ScopeCategory;
   summary: string;
   highlights: string[];
-  icon: 'radio' | 'video' | 'camera' | 'tv' | 'cpu' | 'code';
+  icon: 'radio' | 'video' | 'camera' | 'tv' | 'cpu' | 'code' | 'presentation';
+  fullWidth?: boolean;
+  secondaryLinkLabel?: string;
+  secondaryLinkUrl?: string;
 }
 
 export const SERVICE_PILLARS: ServicePillar[] = [
@@ -89,6 +94,23 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       'Fast, zero-subscription static websites and local-first or offline web applications built to own outright without recurring platform bloat.',
     highlights: ['Static Websites', 'Offline-First Web Apps', 'Built to Own Outright'],
     icon: 'code',
+  },
+  {
+    code: '07',
+    title: 'Live Training & Public Speaking',
+    scopeCategory: 'Live Training & Public Speaking',
+    summary:
+      'Custom on-site workshops and public speaking sessions for schools, businesses, and community organizations—tailored to your team\'s real-world environment and anchored by the practical "Securing Your Network Through Your Operators" human-layer approach.',
+    highlights: [
+      'Schools & Businesses',
+      'Custom Workshops',
+      'Operator Security Mindset',
+      'Public Speaking',
+    ],
+    icon: 'presentation',
+    fullWidth: true,
+    secondaryLinkLabel: 'Watch Sample Session',
+    secondaryLinkUrl: 'https://www.youtube.com/watch?v=9FNLmJuD4n8',
   },
 ];
 
